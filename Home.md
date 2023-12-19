@@ -7,7 +7,7 @@ Here's what ArchMetadataExtractor can do:
 - **User-Friendly**: Basic interface - nothing too complicated.
 - **Metadata Templates**: Provides basic templates for essential metadata elements.
 - **Customization**: You can tweak the metadata a bit to fit your project's needs.
-- **Export Options**: Allows you to export your metadata in formats like CSV, XML, and JSON.
+- **Export Options**: Allows you to export your metadata as an XML file.
 
 ## Quick Start
 To get this tool up and running, just follow these steps:
