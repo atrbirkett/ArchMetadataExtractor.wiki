@@ -5,7 +5,7 @@
 Here's what ArchMetadataExtractor can do:
 - **Compliance with ADS Guidelines**: Helps align your metadata with ADS standards.
 - **User-Friendly**: Basic interface - nothing too complicated.
-- **Metadata Templates**: Provides basic templates for essential metadata elements.
+- **Metadata Templates**: Provides the overview of the essential metadata elements, some of these may need to be updated and other information added later.
 - **Customization**: You can tweak the metadata a bit to fit your project's needs.
 - **Export Options**: Allows you to export your metadata as an XML file.
 
