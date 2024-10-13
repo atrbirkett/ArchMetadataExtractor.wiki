@@ -43,24 +43,27 @@
 | Format              | PROJECT_FORMAT      | The formats the data within the project is saved in (e.g., WordPerfect 5.1, HTML, AutoCAD). |
 
 ### General File Level Metadata:
-| Metadata Element       | File Name         | General Description |
-|------------------------|-------------------|---------------------|
-| File Name              | FILE_NAME         | The name of the file e.g., report.doc |
-| File Format            | FILE_FORMAT       | The file format e.g., PDF/A or Open Office Document |
-| File Location          | FILE_LOCATION     | The file path i.e., directory and filename e.g., /adsdata/cottam_ba/jpg/fwking_plan.jpg |
-| Software Name          | FILE_SOFTWARE     | The software used to create the file e.g., Microsoft Word 2007 |
-| Hardware used          | FILE_HARDWARE     | The hardware used to create the file, more significant when files are created directly by survey equipment such as laser scanners or GPS devices. |
-| Operating System Used  | FILE_OPSYS        | The operating system under which the file was made e.g., Windows XP or Mac OS X 10.5. |
-| Date of Creation       | FILE_CREATED      | When the file was made. |
-| Date of Last Update    | FILE_UPDATED      | When the file was updated. |
-| Linked Files           | FILE_LINKED       | This element should be used to highlight relationships between files. |
-| Identifiers            | FILE_IDENTIFIER   | This element should be used to highlight whether a file is a source file or derived from another. |
-| Creator                | FILE_CREATORS     | The file path i.e., directory and filename e.g., /adsdata/cottam_ba/jpg/fwking_plan.jpg |
-| Copyright              | FILE_COPYRIGHT    | Details of copyright or other rights and holder details. |
-| Coordinate System      | FILE_GCS          | Geographic Coordinate System used. |
-| Keywords               | FILE_KEYWORDS     | Keywords e.g., period, site or feature terms. Use suitable thesauri where they exist. |
-| Dates                  | FILE_DATES        | Dates indicating when the dataset was created, when the archaeological project was carried out, processing dates, or computerisation dates as appropriate. |
-| Identifiers            | FILE_PROJECTID    | Project or reference numbers or site codes used to identify the dataset. |
+| Metadata Element       | File Name          | General Description |
+|------------------------|--------------------|---------------------|
+| File Name              | FILE_NAME          | The name of the file, e.g., report.doc. |
+| File Format            | FILE_FORMAT        | The file format, e.g., PDF/A, Open Office Document, or .csv. |
+| File Path              | FILE_PATH          | The full path to the file. |
+| File Extension         | FILE_EXTENSION     | The file format extension, e.g., .shp, .tif, .csv. |
+| File Size              | FILE_SIZE          | The size of the file in MB. |
+| File Location          | FILE_LOCATION      | The directory and filename, e.g., /adsdata/cottam_ba/jpg/fwking_plan.jpg. |
+| Date Created           | FILE_CREATED       | The date when the file was created. |
+| Date Updated           | FILE_UPDATED       | The date when the file was last updated. |
+| Software Name          | FILE_SOFTWARE      | The software used to create the file, e.g., Microsoft Word 2007. |
+| Hardware Used          | FILE_HARDWARE      | The hardware used to create the file, especially significant for survey equipment like laser scanners or GPS devices. |
+| Operating System Used  | FILE_OPSYS         | The operating system under which the file was made, e.g., Windows XP, Mac OS X 10.5. |
+| Keywords               | FILE_KEYWORDS      | Keywords such as period, site, or feature terms. Use suitable thesauri where they exist. |
+| Dates                  | FILE_DATES         | Dates indicating when the dataset was created, the archaeological project was carried out, processing dates, or computerisation dates. |
+| Identifiers            | FILE_PROJECTID     | Project or reference numbers or site codes used to identify the dataset. |
+| Linked Files           | FILE_LINKED        | This element should be used to highlight relationships between files. |
+| Identifier Type        | FILE_IDENTIFIER    | Whether the file is a source file or derived from another. |
+| Copyright              | FILE_COPYRIGHT     | Details of copyright or other rights and holder details. |
+| Coordinate System      | FILE_GCS           | The Geographic Coordinate System used (if applicable). |
+| Projection System      | FILE_PCS           | The Projected Coordinate System used (if applicable). |
 
 ### Three-Dimensional Record Control Point Metadata
 | Metadata Element       | File Name          | General Description |
@@ -75,15 +78,41 @@
 | Coordinate System      | FILE_GCS           | Geographic Coordinate System used. |
 
 ### Geographical Information System File Metadata.
-| Metadata Element       | File Name          | General Description |
-|------------------------|--------------------|---------------------|
-| Scale                  | FILE_SCALE         | Scale/resolution of data capture, e.g., 1:1250. |
-| Method                 | FILE_METHOD        | Method of original data capture, e.g., Total Station Survey, etc. |
-| Dates                  | FILE_DATES         | Dates indicating when the dataset was created, when the archaeological project was carried out, processing dates, or computerisation dates as appropriate. |
-| Identifiers            | FILE_PROJECTID     | Project or reference numbers or site codes used to identify the dataset. |
-| Coverage               | FILE_COVERAGE      | Site location and description. The address, or coordinates for the subject and a description of the subject. Coverage should also include any relevant period terms. |
-| Projection System      | FILE_PCS           | Projected Coordinate System used. |
-| Coordinate System      | FILE_GCS           | Geographic Coordinate System used. |
+| Metadata Element        | File Name          | General Description |
+|-------------------------|--------------------|---------------------|
+| FILE_PROJECTID           | FILE_PROJECTID     | Project or reference numbers or site codes used to identify the dataset. |
+| FILE_NAME               | FILE_NAME          | The name of the shapefile (without extension). |
+| FILE_PATH               | FILE_PATH          | The full path to the shapefile. |
+| FILE_EXTENSION          | FILE_EXTENSION     | The file format extension, e.g., .shp. |
+| FILE_SIZE               | FILE_SIZE          | The size of the file in MB. |
+| FILE_DESCRIPTION        | FILE_DESCRIPTION   | A description of the shapefile data. |
+| FILE_GEOMTYPE           | FILE_GEOMTYPE      | The type of geometry used in the shapefile, e.g., Point, Polygon, etc. |
+| FILE_SCALE              | FILE_SCALE         | Scale/resolution of data capture, e.g., 1:1250. |
+| FILE_METHOD             | FILE_METHOD        | Method of original data capture, e.g., Total Station Survey. |
+| FILE_DATES              | FILE_DATES         | Dates indicating when the dataset was created. |
+| FILE_FEATURE_COUNT      | FILE_FEATURE_COUNT | The number of features in the shapefile. |
+| FILE_COVERAGE           | FILE_COVERAGE      | The bounding coordinates of the dataset. |
+| FILE_PCS                | FILE_PCS           | The Projected Coordinate System used. |
+| FILE_GCS                | FILE_GCS           | The Geographic Coordinate System used. |
+| FILE_ASSOCIATED         | FILE_ASSOCIATED    | List of associated files for the shapefile (e.g., .shx, .dbf). |
+
+### Geographical Information System Raster File
+| Metadata Element        | File Name          | General Description |
+|-------------------------|--------------------|---------------------|
+| FILE_TITLE              | FILE_TITLE         | The title of the raster file or a suitable caption. |
+| FILE_NAME               | FILE_NAME          | The name of the raster file (without extension). |
+| FILE_PATH               | FILE_PATH          | The full path to the raster file. |
+| FILE_EXTENSION          | FILE_EXTENSION     | The file format extension, e.g., .tif, .tiff. |
+| FILE_SIZE               | FILE_SIZE          | The size of the file in MB. |
+| FILE_DESCRIPTION        | FILE_DESCRIPTION   | A description of the raster data. |
+| FILE_KEYWORDS           | FILE_KEYWORDS      | Keywords for the raster file (e.g., period, site, or feature terms). |
+| FILE_VERSION            | FILE_VERSION       | The version or driver of the file, e.g., TIFF 6.0. |
+| FILE_BANDS              | FILE_BANDS         | The number of raster bands in the file. |
+| FILE_CELL_SIZE          | FILE_CELL_SIZE     | The size of the raster cells (resolution). |
+| FILE_COVERAGE           | FILE_COVERAGE      | The bounding coordinates of the dataset. |
+| FILE_PCS                | FILE_PCS           | The Projected Coordinate System used. |
+| FILE_GCS                | FILE_GCS           | The Geographic Coordinate System used. |
+
 
 ### Three-Dimensional Model File Metadata.
 | Metadata Element       | File Name          | General Description |
