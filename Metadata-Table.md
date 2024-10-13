@@ -101,3 +101,26 @@
 | Coordinate System       | FILE_GCS           | Geographic Coordinate System used. |
 | Basic, Technical, or Extended | FILE_TYPE     | Is the model the master model produced just after raw data processing, or is it a derived model produced from the master (e.g., after hole filling, simplification, smoothing, etc.)? |
 | Level of Detail         | FILE_LOD           | How detailed is the model, what is the resolution of the scan. |
+
+### Geophysics Files Metadata
+| Metadata Element             | File Name          | General Description |
+|------------------------------|--------------------|---------------------|
+| File Name                    | FILE_NAME          | The name of the geophysics file. |
+| Path                         | FILE_PATH          | The full path to the geophysics file. |
+| Description                  | FILE_DESCRIPTION   | A description of the file (placeholder for manual entry). |
+| Instrument                   | FILE_INSTRUMENT    | The instrument used to collect the data (placeholder for manual entry). |
+| Units                        | FILE_UNITS         | The units of measurement used in the data (placeholder for manual entry). |
+| Central Coordinate            | FILE_CENTRAL_COORDINATE | The central coordinate of the survey area (placeholder for manual entry). |
+| NW Coordinate                 | FILE_NW_COORDINATE | The northwest coordinate of the survey area (placeholder for manual entry). |
+| SE Coordinate                 | FILE_SE_COORDINATE | The southeast coordinate of the survey area (placeholder for manual entry). |
+| Comments                     | FILE_COMMENTS      | Any additional comments about the file (placeholder for manual entry). |
+| Direction of 1st Traverse     | FILE_1ST_TRAVERSE  | The direction of the first traverse in the survey (placeholder for manual entry). |
+| Collection Method             | FILE_METHOD        | The method used for data collection (placeholder for manual entry). |
+| Sensors                      | FILE_SENSORS       | Details of the sensors used during the survey (placeholder for manual entry). |
+| Dummy Value                  | FILE_DUMMY_VALUE   | Dummy values used in the data (placeholder for manual entry). |
+| Composite Size               | FILE_COMPOSITE_SIZE| The size of the composite image file, if applicable (placeholder for manual entry). |
+| Survey Size                  | FILE_SURVEY_SIZE   | The overall size of the survey area (placeholder for manual entry). |
+| Grid Size                    | FILE_GRID_SIZE     | The size of the grid used in the survey (placeholder for manual entry). |
+| X Interval                   | FILE_X_INTERVAL    | The interval in the X direction between data points (placeholder for manual entry). |
+| Y Interval                   | FILE_Y_INTERVAL    | The interval in the Y direction between data points (placeholder for manual entry). |
+| File Size                    | FILE_SIZE          | The size of the file in MB. |
