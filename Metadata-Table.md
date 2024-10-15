@@ -76,6 +76,7 @@
 | Coverage               | FILE_COVERAGE      | Site location and description. The address, or coordinates for the subject and a description of the subject. Coverage should also include any relevant period terms. |
 | Projection System      | FILE_PCS           | Projected Coordinate System used. |
 | Coordinate System      | FILE_GCS           | Geographic Coordinate System used. |
+| Linked Files           | FILE_LINKED        | This element should be used to highlight relationships between files. |
 
 ### Geographical Information System File Metadata.
 | Metadata Element        | File Name          | General Description |
