@@ -36,4 +36,34 @@ Open this up and this has all the image in the file listed with the basic parame
 
 This can then be mapped to a metadata list with an XLookup in excel.
 
+# Metadata Mapping Reference
+
+This document provides a mapping between the metadata fields from `cameras.txt` and the corresponding fields in `METADATA_FINAL_ALL_IMAGES.xml`.
+
+## UAV Metadata Mapping:
+
+| Source Field               | Mapped Field in XML    |
+|----------------------------|------------------------|
+| **DJI/GimbalPitchDegree**   | `GIMBLE_PITCH`         |
+| **DJI/GimbalYawDegree**     | `GIMBLE_YAW`           |
+| **DJI/GimbalRollDegree**    | `GIMBLE_ROLE`          |
+| **DJI/RelativeAltitude**    | `LOCATION_Z_RELATIVE`  |
+| **Exif/DateTimeOriginal**   | `DATE_DATETIMECAPTURE` |
+| **Exif/FocalLength**        | `UAV_FOCALLENGTH`      |
+
+## Additional Existing Mappings:
+
+| Source Field               | Mapped Field in XML    |
+|----------------------------|------------------------|
+| **Exif/GPSLongitude**       | `LOCATION_X`           |
+| **Exif/GPSLatitude**        | `LOCATION_Y`           |
+| **Exif/GPSAltitude**        | `LOCATION_Z`           |
+| **DJI/FlightPitchDegree**   | `FLIGHT_PITCH`         |
+| **DJI/FlightRollDegree**    | `FLIGHT_ROLL`          |
+| **DJI/FlightYawDegree**     | `FLIGHT_YAW`           |
+| **Exif/Make**               | `UAV_MAKE`             |
+| **Exif/Model**              | `UAV_MODEL`            |
+| **Exif/FNumber**            | `FILE_FNUMBER`         |
+| **Exif/ISOSpeedRatings**    | `FILE_ISO`             |
+| **Exif/ExposureTime**       | `FILE_EXPOSURE`        |
 
