@@ -450,13 +450,66 @@ The generated XML structure for the folder tree would look like this:
 ```xml
 <Folder_Tree>
     <FOLDER Name="MainFolder" Size_MB="2.5" FileCount="10">
+        <FOLDER_PROJECTID>Project_001</FOLDER_PROJECTID>
+        <FOLDER_NAME>MainFolder</FOLDER_NAME>
+        <FOLDER_PATH>/path/to/MainFolder</FOLDER_PATH>
+        <FOLDER_DESCRIPTION>Main project folder containing all data.</FOLDER_DESCRIPTION>
+        <FOLDER_SUBJECT>Archaeology</FOLDER_SUBJECT>
+        <FOLDER_ACCURACY>High</FOLDER_ACCURACY>
+        <FOLDER_COVERAGE>OSGB 123456, 654321</FOLDER_COVERAGE>
+        <FOLDER_PCS>EPSG:27700</FOLDER_PCS>
+        <FOLDER_GCS>EPSG:4326</FOLDER_GCS>
+        <FOLDER_CREATORS>Jane Doe, Archaeological Institute</FOLDER_CREATORS>
+        <FOLDER_PUBLISHER>Archaeological Institute</FOLDER_PUBLISHER>
+        <FOLDER_CONTRIBUTORS>John Smith</FOLDER_CONTRIBUTORS>
+        <FOLDER_FOLDERID>Folder_001</FOLDER_FOLDERID>
+        <FOLDER_DATES>2024-10-15</FOLDER_DATES>
+        <FOLDER_COPYRIGHT>© 2024 Archaeological Institute</FOLDER_COPYRIGHT>
+        <FOLDER_SIZE>2.5MB</FOLDER_SIZE>
+        <FOLDER_COUNT>10</FOLDER_COUNT>
+        <FOLDER_RELATIONS>Related Project Materials</FOLDER_RELATIONS>
+        <FOLDER_LANGUAGE>English</FOLDER_LANGUAGE>
+        <FOLDER_TYPE>Primary Data</FOLDER_TYPE>
+        <FOLDER_FORMAT>Various formats including .png, .pdf</FOLDER_FORMAT>
+        
         <FOLDER Name="SubFolder1" Size_MB="1.2" FileCount="5">
-            <FILE Name="file1.txt"/>
-            <FILE Name="file2.png"/>
+            <FILE Name="file2.png">
+                <FILE_TITLE>Site Image</FILE_TITLE>
+                <FILE_PATH>/path/to/MainFolder/SubFolder1/file2.png</FILE_PATH>
+                <FILE_DESCRIPTION>Image of the archaeological site.</FILE_DESCRIPTION>
+                <FILE_COVERAGE>Coordinates: OSGB 123456, 654321</FILE_COVERAGE>
+                <FILE_PCS>EPSG:27700</FILE_PCS>
+                <FILE_GCS>EPSG:4326</FILE_GCS>
+                <FILE_KEYWORDS>archaeology, site</FILE_KEYWORDS>
+                <FILE_VERSION>1.0</FILE_VERSION>
+                <FILE_SIZE>1.2MB</FILE_SIZE>
+                <FILE_RESOLUTION>300 dpi</FILE_RESOLUTION>
+                <FILE_DIMENSIONS>1920 x 1080 px</FILE_DIMENSIONS>
+                <FILE_COLOUR>RGB</FILE_COLOUR>
+                <FILE_BITDEPTH>24</FILE_BITDEPTH>
+            </FILE>
         </FOLDER>
         <FOLDER Name="SubFolder2" Size_MB="1.3" FileCount="3">
-            <FILE Name="file3.jpg"/>
-            <FILE Name="file4.pdf"/>
+            <FILE Name="file4.pdf">
+                <FILE_NAME>findings_report</FILE_NAME>
+                <FILE_PATH>/path/to/MainFolder/SubFolder2/file4.pdf</FILE_PATH>
+                <FILE_EXTENSION>pdf</FILE_EXTENSION>
+                <FILE_SIZE>0.8MB</FILE_SIZE>
+                <FILE_CREATED>2024-10-15 10:00:00</FILE_CREATED>
+                <FILE_UPDATED>2024-10-15 10:05:00</FILE_UPDATED>
+                <FILE_SOFTWARE>Adobe Acrobat 2024</FILE_SOFTWARE>
+                <FILE_HARDWARE>HP Laptop</FILE_HARDWARE>
+                <FILE_OPSYS>Windows 10</FILE_OPSYS>
+                <FILE_KEYWORDS>report, findings, archaeology</FILE_KEYWORDS>
+                <FILE_DATES>2024-10-15</FILE_DATES>
+                <FILE_PROJECTID>Project_001</FILE_PROJECTID>
+                <FILE_LINKED>Related_Image.png</FILE_LINKED>
+                <FILE_IDENTIFIER>Source Document</FILE_IDENTIFIER>
+                <FILE_COPYRIGHT>© 2024 Archaeological Institute</FILE_COPYRIGHT>
+                <FILE_GCS>EPSG:4326</FILE_GCS>
+                <FILE_PCS>EPSG:27700</FILE_PCS>
+                <FILE_COVERAGE>Coordinates: OSGB 123456, 654321</FILE_COVERAGE>
+            </FILE>
         </FOLDER>
     </FOLDER>
 </Folder_Tree>
