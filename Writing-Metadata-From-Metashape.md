@@ -50,11 +50,6 @@ This document provides a mapping between the metadata fields from `cameras.txt` 
 | **DJI/RelativeAltitude**    | `LOCATION_Z_RELATIVE`  |
 | **Exif/DateTimeOriginal**   | `DATE_DATETIMECAPTURE` |
 | **Exif/FocalLength**        | `UAV_FOCALLENGTH`      |
-
-## Additional Existing Mappings:
-
-| Source Field               | Mapped Field in XML    |
-|----------------------------|------------------------|
 | **Exif/GPSLongitude**       | `LOCATION_X`           |
 | **Exif/GPSLatitude**        | `LOCATION_Y`           |
 | **Exif/GPSAltitude**        | `LOCATION_Z`           |
