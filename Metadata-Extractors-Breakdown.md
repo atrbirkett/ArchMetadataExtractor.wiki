@@ -326,14 +326,25 @@
 ### Fields Extracted:
 | Metadata Element      | File Name          | General Description |
 |-----------------------|--------------------|---------------------|
-| FILE_SUBJECT          | FILE_SUBJECT       | Placeholder for keywords related to the subject of the folder. |
-| FILE_ACCURACY         | FILE_ACCURACY      | Placeholder for intended accuracy information. |
-| FILE_COVERAGE         | FILE_COVERAGE      | Placeholder for coverage details of the folder contents. |
-| FILE_PCS              | FILE_PCS           | Placeholder for the Projected Coordinate System (PCS). |
-| PROJECT_RELATIONS      | PROJECT_RELATIONS  | Placeholder for folder-level relations or references. |
-| PROJECT_LANGUAGE      | PROJECT_LANGUAGE    | Defaults to 'English'. |
-| PROJECT_TYPE          | PROJECT_TYPE        | Placeholder for resource type (e.g., primary data, processed data). |
-| PROJECT_FORMAT        | PROJECT_FORMAT      | Placeholder for the format of files within the folder (e.g., AutoCAD, 3D Model). |
+| FOLDER_SUBJECT          | FOLDER_SUBJECT       | Placeholder for keywords related to the subject of the folder. |
+| FOLDER_ACCURACY         | FOLDER_ACCURACY         | Placeholder for intended accuracy information. |
+| FOLDER_COVERAGE         | FOLDER_COVERAGE         | Placeholder for coverage details of the folder contents. |
+| Subject            | FOLDER_SUBJECT      | Keywords for the subject content of the dataset, qualified using controlled terms such as those supplied by the Forum on Information Standards in Heritage (FISH). |
+| Coverage           | FOLDER_COVERAGE     | This includes both spatial and temporal coverage. Spatial coverage should include the current and contemporary names of the country, region, county, town, or village, and a standardised reference where possible. Also includes site coordinates and postal code. Temporal coverage includes the dates/period covered by the dataset, using existing thesauri (e.g., FISH Period List). |
+| Projection System  | FOLDER_PCS          | The Projected Coordinate System (PCS) used. |
+| Coordinate System  | FOLDER_GCS          | The Geographic Coordinate System (GCS) used. |
+| Creators           | FOLDER_CREATORS     | Details of the creator(s), compiler(s), funding agencies, or other bodies/individuals responsible for the data collection. Information should include forename, surname, affiliation, address, phone, fax, email, or URL. |
+| Publisher          | FOLDER_PUBLISHER    | Details about any organisation that has published the data. |
+| Contributors       | FOLDER_CONTRIBUTORS | Other individuals or organisations that have contributed to the resource. |
+| Identifiers        | FOLDER_FOLDERID    | Project or reference numbers, or site codes used to identify the dataset. |
+| Dates              | FOLDER_DATES        | Dates indicating when the dataset was created, when the archaeological project was conducted, and processing or computerisation dates as appropriate. |
+| Copyright          | FOLDER_COPYRIGHT    | The name of the copyright holder for the dataset. If created during employment, the copyright holder is usually the employer. If covered by specific copyright (e.g., Crown copyright), please specify. |
+| FOLDER_SIZE            | FOLDER_SIZE            | Size of the folder in MB. |
+| FOLDER_COUNT            | FOLDER_COUNT            | Count of files in folder |
+| FOLDER_RELATIONS      | FOLDER_RELATIONS  | Placeholder for folder-level relations or references. |
+| FOLDER_LANGUAGE      | FOLDER_LANGUAGE    | Defaults to 'English'. |
+| FOLDER_TYPE          | FOLDER_TYPE        | Placeholder for resource type (e.g., primary data, processed data). |
+| FOLDER_FORMAT        | FOLDER_FORMAT      | Placeholder for the format of files within the folder (e.g., AutoCAD, 3D Model). |
 
 ---
 
@@ -397,3 +408,56 @@
 | FILE_PCS               | FILE_PCS           | Projected Coordinate System used. |
 | FILE_GCS               | FILE_GCS           | Geographic Coordinate System used. |
 | FILE_LINKED            | FILE_LINKED        | Contains the list of associated files. |
+
+## Folder Tree Creation
+
+- **Purpose**: To create an XML representation of the folder structure within a specified directory, including details about each folder and its contained files.
+
+### How It Works:
+1. **Count Total Folders**:
+   - The function `count_total_folders(folder_path)` iterates through the directory using `os.walk()`.
+   - It counts all subfolders while applying exclusions based on predefined suffixes in `EXCLUDED_DIRECTORY_SUFFIXES`. This ensures that specific directories (like `.files`, `.gdb`, `.Overviews`) are not counted or included in the XML.
+
+2. **Gather Folder Size and File Count**:
+   - The function `get_folder_size_and_file_count(folder_path)` calculates the total size of files within a folder.
+   - It also counts the number of files present:
+     - It uses `os.path.getsize(file_path)` to sum the sizes of non-symlink files.
+     - The total size is converted from bytes to megabytes for easier readability.
+
+3. **Create XML Elements**:
+   - The function `create_folder_element(folder_path, parent_xml_element)` creates XML sub-elements for each folder:
+     - It generates a `<FOLDER>` element for the current folder, including attributes for the folder's name, size in MB, and file count.
+     - For each item in the current folder, it checks if the item is a directory or a file:
+       - If it’s a directory, it recursively calls `create_folder_element()` to process that subfolder, adding it to the current folder’s XML element.
+       - If it’s a file, it adds a `<FILE>` element to the current folder's XML with the name of the file.
+
+4. **Construct the Complete Folder Tree**:
+   - The function `create_folder_tree_xml(start_dir)` serves as the main entry point for building the entire folder tree:
+     - It first counts the total number of folders and displays a message box to indicate that processing is underway.
+     - It creates a root XML element `<Folder_Tree>` and initiates the recursive creation of folder elements using `create_folder_element()`.
+     - After constructing the XML tree, it returns the root element for further processing (e.g., saving to a file).
+
+### Key Considerations:
+- **Exclusions**: The script is designed to skip over certain directories to avoid unnecessary clutter in the XML output.
+- **File Handling**: Only non-symlink files are considered to prevent counting linked files that may not occupy space in the folder.
+
+### Example XML Structure:
+The generated XML structure for the folder tree would look like this:
+```xml
+<Folder_Tree>
+    <FOLDER Name="MainFolder" Size_MB="2.5" FileCount="10">
+        <FOLDER Name="SubFolder1" Size_MB="1.2" FileCount="5">
+            <FILE Name="file1.txt"/>
+            <FILE Name="file2.png"/>
+        </FOLDER>
+        <FOLDER Name="SubFolder2" Size_MB="1.3" FileCount="3">
+            <FILE Name="file3.jpg"/>
+            <FILE Name="file4.pdf"/>
+        </FOLDER>
+    </FOLDER>
+</Folder_Tree>
+```
+### Key Components of the Section:
+- Clear outline of the purpose and functionality of folder tree creation.
+- Detailed step-by-step process of how the folder tree is constructed, including method functions.
+- Example XML structure for visual representation of the output.
