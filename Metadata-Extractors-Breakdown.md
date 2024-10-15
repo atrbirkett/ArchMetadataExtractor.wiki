@@ -326,6 +326,10 @@
 ### Fields Extracted:
 | Metadata Element      | File Name          | General Description |
 |-----------------------|--------------------|---------------------|
+| FOLDER_PROJECTID       | FOLDER_PROJECTID      | Placeholder for project ID (manual entry required). |
+| FOLDER_NAME            | FOLDER_NAME           | Name of the folder without the extension. |
+| FOLDER_PATH            | FOLDER_PATH           | Directory path of the folder. |
+| FOLDER_DESCRIPTION            | FOLDER_DESCRIPTION           | Description |
 | FOLDER_SUBJECT          | FOLDER_SUBJECT       | Placeholder for keywords related to the subject of the folder. |
 | FOLDER_ACCURACY         | FOLDER_ACCURACY         | Placeholder for intended accuracy information. |
 | FOLDER_COVERAGE         | FOLDER_COVERAGE         | Placeholder for coverage details of the folder contents. |
