@@ -1,81 +1,3 @@
-# Explanation of Folder Tree Production in Scripts
-
-The scripts you provided create structured directory trees based on user input. Below is a detailed breakdown of how each script functions to produce these folder structures.
-
-## 1. Folder Structure Creator Script
-
-### Purpose
-To create a predefined folder structure for a project based on user input.
-
-### How It Works
-1. **User Input**:
-   - The script opens a Tkinter GUI window that prompts the user to enter the top-level folder name.
-
-2. **Directory Structure Definition**:
-   - The script defines a nested dictionary called `directory_structure`, which outlines the desired folder hierarchy. This includes subfolders for various project components like `3D_Modelling`, `DATA`, `DOCUMENTS_Records`, and more.
-
-3. **Folder Creation**:
-   - When the user selects a location and enters a folder name, the script:
-     - Creates the top-level folder in the specified location.
-     - Calls the `create_directory_structure` function, which recursively creates all the subfolders defined in the `directory_structure` dictionary.
-
-4. **Completion Message**:
-   - Once the folder structure is created, a message is displayed in the GUI to inform the user of the successful creation.
-
-### Example Folder Structure Created:
-- `TopLevelFolder`
-  - `3D_Modelling`
-    - `PROJECT`
-      - `PROJECT_LightingAnalysis`
-        - `LIGHTINGANALYSIS_ResultsData`
-        - `LIGHTINGANALYSIS_ResultsImages`
-        - `LIGHTINGANALYSIS_Scenes`
-      - `PROJECT_MaterialLibraries`
-      - `PROJECT_SceneAssets`
-      - `PROJECT_StructuralAnalysis`
-  - `DATA`
-    - `DATA_Database`
-    - `DATA_Geodata`
-    - `DATA_Survey`
-  - `DOCUMENTS_Records`
-  - `DOCUMENTS_Reports`
-  - `DRAWINGS_Objects`
-  - `PHOTOGRAPHY`
-
-## 2. Project Structure Creator Script
-
-### Purpose
-To create a project-specific folder structure based on user-defined names and years.
-
-### How It Works
-1. **User Input**:
-   - The script prompts the user to enter the project name, project year, survey name, and survey year via a Tkinter GUI.
-
-2. **Project Structure Definition**:
-   - It defines a nested dictionary called `project_structure`, which specifies the hierarchy for the project folders based on the input provided.
-
-3. **Folder Creation**:
-   - After the user selects a location:
-     - The script creates the main project folder, including the project name and year.
-     - It then creates subfolders for the survey, data, and other relevant components based on the predefined structure.
-
-4. **Completion Message**:
-   - A message is displayed to inform the user of the successful creation of the project folder structure.
-
-### Example Folder Structure Created:
-- `ProjectName_2024`
-  - `SurveyName_2024`
-    - `GEOPHYS_Data`
-      - `DATA_Preservation`
-      - `DATA_Rasters`
-      - `DATA_Working`
-    - `GEOPHYS_Documents`
-    - `GEOPHYS_Project`
-
-## Conclusion
-These scripts effectively facilitate the creation of structured folder trees for projects by leveraging user input through a graphical interface and defining a clear hierarchical structure for folder organisation.
-
-
 # Metadata Extractors Breakdown
 
 ## 1. Project Metadata Extractor
@@ -95,18 +17,20 @@ These scripts effectively facilitate the creation of structured folder trees for
    - Constructs an XML element `<Project_Level>` containing sub-elements for each field with corresponding user input as text.
 
 ### Fields to Collect:
-- `Title`
-- `Description`
-- `Subject`
-- `Site_Location`
-- `Grid_Refrence`
-- `Coverage`
-- `Creators`
-- `Publisher`
-- `Contributors`
-- `Project_ID`
-- `Dates`
-- `Copyright`
+| Metadata Element   | File Name           | General Description |
+|--------------------|---------------------|---------------------|
+| Project Title      | PROJECT_TITLE       | The title (and any alternatives such as site codes) for the dataset. |
+| Description        | PROJECT_DESCRIPTION  | A brief summary of the main aims and objectives of the research project from which the data collection arose, together with a brief summary description of the content of the dataset. |
+| Subject            | PROJECT_SUBJECT      | Keywords for the subject content of the dataset, qualified using controlled terms such as those supplied by the Forum on Information Standards in Heritage (FISH). |
+| Coverage           | PROJECT_COVERAGE     | This includes both spatial and temporal coverage. Spatial coverage should include the current and contemporary names of the country, region, county, town, or village, and a standardised reference where possible. Also includes site coordinates and postal code. Temporal coverage includes the dates/period covered by the dataset, using existing thesauri (e.g., FISH Period List). |
+| Projection System  | PROJECT_PCS          | The Projected Coordinate System (PCS) used. |
+| Coordinate System  | PROJECT_GCS          | The Geographic Coordinate System (GCS) used. |
+| Creators           | PROJECT_CREATORS     | Details of the creator(s), compiler(s), funding agencies, or other bodies/individuals responsible for the data collection. Information should include forename, surname, affiliation, address, phone, fax, email, or URL. |
+| Publisher          | PROJECT_PUBLISHER    | Details about any organisation that has published the data. |
+| Contributors       | PROJECT_CONTRIBUTORS | Other individuals or organisations that have contributed to the resource. |
+| Identifiers        | PROJECT_PROJECTID    | Project or reference numbers, or site codes used to identify the dataset. |
+| Dates              | PROJECT_DATES        | Dates indicating when the dataset was created, when the archaeological project was conducted, and processing or computerisation dates as appropriate. |
+| Copyright          | PROJECT_COPYRIGHT    | The name of the copyright holder for the dataset. If created during employment, the copyright holder is usually the employer. If covered by specific copyright (e.g., Crown copyright), please specify. |
 
 ---
 
@@ -145,19 +69,21 @@ These scripts effectively facilitate the creation of structured folder trees for
      - `FILE_BITDEPTH`: Value derived from the image mode.
 
 ### Fields Extracted:
-- `FILE_TITLE`
-- `FILE_PATH`
-- `FILE_DESCRIPTION`
-- `FILE_COVERAGE`
-- `FILE_PCS`
-- `FILE_GCS`
-- `FILE_KEYWORDS`
-- `FILE_VERSION`
-- `FILE_SIZE`
-- `FILE_RESOLUTION`
-- `FILE_DIMENSIONS`
-- `FILE_COLOUR`
-- `FILE_BITDEPTH`
+| Metadata Element   | File Name           | General Description |
+|--------------------|---------------------|---------------------|
+| FILE_TITLE         | FILE_TITLE          | The title of the image or a suitable caption. |
+| FILE_PATH          | FILE_PATH           | Full path of the image file. |
+| FILE_DESCRIPTION    | FILE_DESCRIPTION    | Description of the image. |
+| FILE_COVERAGE      | FILE_COVERAGE       | Site location and description. The address, or coordinates for the subject and a description of the subject. Coverage should also include any relevant period terms. |
+| FILE_PCS           | FILE_PCS            | Projected Coordinate System used. |
+| FILE_GCS           | FILE_GCS            | Geographic Coordinate System used. |
+| FILE_KEYWORDS      | FILE_KEYWORDS       | Keywords e.g., period, site or feature terms. Use suitable thesauri where they exist. |
+| FILE_VERSION       | FILE_VERSION        | e.g., TIFF 6.0. |
+| FILE_SIZE          | FILE_SIZE           | Size of the file in bytes. |
+| FILE_RESOLUTION    | FILE_RESOLUTION     | The resolution of the image measured in pixels per inch (ppi). |
+| FILE_DIMENSIONS    | FILE_DIMENSIONS     | Dimensions of the image in pixels e.g., 400 × 700px. |
+| FILE_COLOUR        | FILE_COLOUR         | The colour space used in the image e.g., RGB or grayscale. |
+| FILE_BITDEPTH      | FILE_BITDEPTH       | e.g., 24bit or 8bit. |
 
 ---
 
@@ -195,23 +121,25 @@ These scripts effectively facilitate the creation of structured folder trees for
        - `FILE_GCS`
 
 ### Fields Extracted:
-- `FILE_NAME`
-- `FILE_PATH`
-- `FILE_EXTENSION`
-- `FILE_SIZE`
-- `FILE_CREATED`
-- `FILE_UPDATED`
-- `FILE_SOFTWARE`
-- `FILE_HARDWARE`
-- `FILE_OPSYS`
-- `FILE_KEYWORDS`
-- `FILE_DATES`
-- `FILE_PROJECTID`
-- `FILE_LINKED`
-- `FILE_IDENTIFIER`
-- `FILE_COPYRIGHT`
-- `FILE_PCS`
-- `FILE_GCS`
+| Metadata Element   | File Name           | General Description |
+|--------------------|---------------------|---------------------|
+| FILE_NAME          | FILE_NAME           | Name of the file without extension. |
+| FILE_PATH          | FILE_PATH           | Full path of the file. |
+| FILE_EXTENSION     | FILE_EXTENSION      | File extension. |
+| FILE_SIZE          | FILE_SIZE           | Formatted string for file size in MB. |
+| FILE_CREATED       | FILE_CREATED        | Creation date formatted as `'%Y-%m-%d %H:%M:%S'`. |
+| FILE_UPDATED       | FILE_UPDATED        | Modification date formatted similarly. |
+| FILE_SOFTWARE      | FILE_SOFTWARE       | The software used to create the file, e.g., Microsoft Word 2007. |
+| FILE_HARDWARE      | FILE_HARDWARE       | The hardware used to create the file. |
+| FILE_OPSYS         | FILE_OPSYS          | The operating system under which the file was made. |
+| FILE_KEYWORDS      | FILE_KEYWORDS       | Keywords such as period, site, or feature terms. |
+| FILE_DATES         | FILE_DATES          | Dates indicating when the dataset was created. |
+| FILE_PROJECTID     | FILE_PROJECTID      | Project or reference numbers used to identify the dataset. |
+| FILE_LINKED        | FILE_LINKED         | This element highlights relationships between files. |
+| FILE_IDENTIFIER    | FILE_IDENTIFIER     | Whether the file is a source file or derived from another. |
+| FILE_COPYRIGHT     | FILE_COPYRIGHT      | Details of copyright or other rights and holder details. |
+| FILE_GCS           | FILE_GCS            | The Geographic Coordinate System used. |
+| FILE_PCS           | FILE_PCS            | The Projected Coordinate System used. |
 
 ---
 
@@ -250,25 +178,27 @@ These scripts effectively facilitate the creation of structured folder trees for
      - `FILE_SIZE`: Formatted string indicating the size in MB.
 
 ### Fields Extracted:
-- `FILE_PATH`
-- `FILE_NAME`
-- `FILE_DESCRIPTION`
-- `FILE_INSTRUMENT`
-- `FILE_UNITS`
-- `FILE_CENTRAL_COORDINATE`
-- `FILE_NW_COORDINATE`
-- `FILE_SE_COORDINATE`
-- `FILE_COMMENTS`
-- `FILE_1ST_TRAVERSE_DIRECTION`
-- `FILE_METHOD`
-- `FILE_SENSORS`
-- `FILE_DUMMY_VALUE`
-- `FILE_COMPOSITE_SIZE`
-- `FILE_SURVEY_SIZE`
-- `FILE_GRID_SIZE`
-- `FILE_X_INTERVAL`
-- `FILE_Y_INTERVAL`
-- `FILE_SIZE`
+| Metadata Element              | File Name          | General Description |
+|-------------------------------|--------------------|---------------------|
+| FILE_PATH                     | FILE_PATH          | Path of the file. |
+| FILE_NAME                     | FILE_NAME          | Name of the file. |
+| FILE_DESCRIPTION              | FILE_DESCRIPTION   | Initially set as an empty string (manual entry required). |
+| FILE_INSTRUMENT               | FILE_INSTRUMENT    | Initially an empty string (manual entry required). |
+| FILE_UNITS                    | FILE_UNITS         | Initially an empty string (manual entry required). |
+| FILE_CENTRAL_COORDINATE       | FILE_CENTRAL_COORDINATE | Initially an empty string (manual entry required). |
+| FILE_NW_COORDINATE            | FILE_NW_COORDINATE | Initially an empty string (manual entry required). |
+| FILE_SE_COORDINATE            | FILE_SE_COORDINATE | Initially an empty string (manual entry required). |
+| FILE_COMMENTS                 | FILE_COMMENTS      | Initially an empty string (manual entry required). |
+| FILE_1ST_TRAVERSE_DIRECTION    | FILE_1ST_TRAVERSE_DIRECTION | Initially an empty string (manual entry required). |
+| FILE_METHOD                   | FILE_METHOD        | Initially an empty string (manual entry required). |
+| FILE_SENSORS                  | FILE_SENSORS       | Initially an empty string (manual entry required). |
+| FILE_DUMMY_VALUE              | FILE_DUMMY_VALUE   | Initially an empty string (manual entry required). |
+| FILE_COMPOSITE_SIZE           | FILE_COMPOSITE_SIZE| Initially an empty string (manual entry required). |
+| FILE_SURVEY_SIZE              | FILE_SURVEY_SIZE   | Initially an empty string (manual entry required). |
+| FILE_GRID_SIZE                | FILE_GRID_SIZE     | Initially an empty string (manual entry required). |
+| FILE_X_INTERVAL               | FILE_X_INTERVAL    | Initially an empty string (manual entry required). |
+| FILE_Y_INTERVAL               | FILE_Y_INTERVAL    | Initially an empty string (manual entry required). |
+| FILE_SIZE                     | FILE_SIZE          | Formatted string indicating the size in MB. |
 
 ---
 
@@ -329,37 +259,43 @@ These scripts effectively facilitate the creation of structured folder trees for
 
 ### Fields Extracted:
 - For **GeoTIFF**:
-  - `FILE_TITLE`
-  - `FILE_NAME`
-  - `FILE_PATH`
-  - `FILE_EXTENSION`
-  - `FILE_DESCRIPTION`
-  - `FILE_KEYWORDS`
-  - `FILE_VERSION`
-  - `FILE_SIZE`
-  - `FILE_BANDS`
-  - `FILE_CELL_SIZE`
-  - `FILE_COVERAGE`
-  - `FILE_PCS`
-  - `FILE_GCS`
-  - `FILE_ASSOCIATED`
-  
+
+| Metadata Element   | File Name           | General Description |
+|--------------------|---------------------|---------------------|
+| FILE_TITLE         | FILE_TITLE          | The title of the raster file or a suitable caption. |
+| FILE_NAME          | FILE_NAME           | The name of the raster file (without extension). |
+| FILE_PATH          | FILE_PATH           | The full path to the raster file. |
+| FILE_EXTENSION     | FILE_EXTENSION      | The file format extension, e.g., .tif, .tiff. |
+| FILE_SIZE          | FILE_SIZE           | The size of the file in MB. |
+| FILE_DESCRIPTION    | FILE_DESCRIPTION    | A description of the raster data. |
+| FILE_KEYWORDS      | FILE_KEYWORDS       | Keywords for the raster file (e.g., period, site, or feature terms). |
+| FILE_VERSION       | FILE_VERSION        | The version or driver of the file, e.g., TIFF 6.0. |
+| FILE_BANDS         | FILE_BANDS          | The number of raster bands in the file. |
+| FILE_CELL_SIZE     | FILE_CELL_SIZE      | The size of the raster cells (resolution). |
+| FILE_COVERAGE      | FILE_COVERAGE       | The bounding coordinates of the dataset. |
+| FILE_PCS           | FILE_PCS            | The Projected Coordinate System used. |
+| FILE_GCS           | FILE_GCS            | The Geographic Coordinate System used. |
+| FILE_ASSOCIATED    | FILE_ASSOCIATED     | List of associated files for the raster file (e.g., .tfw, .prj). |
+
 - For **Shapefile**:
-  - `FILE_PROJECTID`
-  - `FILE_NAME`
-  - `FILE_PATH`
-  - `FILE_EXTENSION`
-  - `FILE_SIZE`
-  - `FILE_DESCRIPTION`
-  - `FILE_GEOMTYPE`
-  - `FILE_FEATURE_COUNT`
-  - `FILE_METHOD`
-  - `FILE_DATES`
-  - `FILE_COVERAGE`
-  - `FILE_PCS`
-  - `FILE_GCS`
-  - `FILE_SCALE`
-  - `FILE_ASSOCIATED`
+
+| Metadata Element     | File Name           | General Description |
+|----------------------|---------------------|---------------------|
+| FILE_PROJECTID       | FILE_PROJECTID      | Placeholder for project ID (manual entry required). |
+| FILE_NAME            | FILE_NAME           | Name of the shapefile without the extension. |
+| FILE_PATH            | FILE_PATH           | Directory path of the shapefile. |
+| FILE_EXTENSION       | FILE_EXTENSION      | The file extension (e.g., `.shp`). |
+| FILE_SIZE            | FILE_SIZE           | Size of the file in MB. |
+| FILE_DESCRIPTION      | FILE_DESCRIPTION    | Placeholder for a description (manual entry required). |
+| FILE_GEOMTYPE        | FILE_GEOMTYPE       | Geometry type derived from the shapefile (e.g., Point, Polygon). |
+| FILE_FEATURE_COUNT    | FILE_FEATURE_COUNT  | Number of features present in the shapefile. |
+| FILE_METHOD          | FILE_METHOD         | Placeholder for method information (manual entry required). |
+| FILE_DATES           | FILE_DATES          | Creation date of the shapefile. |
+| FILE_COVERAGE        | FILE_COVERAGE       | Placeholder for coverage description (manual entry required). |
+| FILE_PCS             | FILE_PCS            | Projected Coordinate System as a string. |
+| FILE_GCS             | FILE_GCS            | Geographic Coordinate System as a string. |
+| FILE_SCALE           | FILE_SCALE          | Placeholder for scale (manual entry required). |
+| FILE_ASSOCIATED      | FILE_ASSOCIATED     | Comma-separated list of associated files. |
 
 ---
 
@@ -388,14 +324,16 @@ These scripts effectively facilitate the creation of structured folder trees for
    - Specifically looks for the "3D_Recording" folder and processes its subfolders to extract and populate folder-level metadata.
 
 ### Fields Extracted:
-- `FILE_SUBJECT`
-- `FILE_ACCURACY`
-- `FILE_COVERAGE`
-- `FILE_PCS`
-- `PROJECT_RELATIONS`
-- `PROJECT_LANGUAGE`
-- `PROJECT_TYPE`
-- `PROJECT_FORMAT`
+| Metadata Element      | File Name          | General Description |
+|-----------------------|--------------------|---------------------|
+| FILE_SUBJECT          | FILE_SUBJECT       | Placeholder for keywords related to the subject of the folder. |
+| FILE_ACCURACY         | FILE_ACCURACY      | Placeholder for intended accuracy information. |
+| FILE_COVERAGE         | FILE_COVERAGE      | Placeholder for coverage details of the folder contents. |
+| FILE_PCS              | FILE_PCS           | Placeholder for the Projected Coordinate System (PCS). |
+| PROJECT_RELATIONS      | PROJECT_RELATIONS  | Placeholder for folder-level relations or references. |
+| PROJECT_LANGUAGE      | PROJECT_LANGUAGE    | Defaults to 'English'. |
+| PROJECT_TYPE          | PROJECT_TYPE        | Placeholder for resource type (e.g., primary data, processed data). |
+| PROJECT_FORMAT        | PROJECT_FORMAT      | Placeholder for the format of files within the folder (e.g., AutoCAD, 3D Model). |
 
 ---
 
@@ -438,16 +376,24 @@ These scripts effectively facilitate the creation of structured folder trees for
      - `FILE_LINKED`: Contains the list of associated files.
 
 ### Fields Extracted:
-- `CONTL_X`
-- `CONTL_Y`
-- `CONTL_Z`
-- `CONTL_CX`
-- `CONTL_CY`
-- `CONTL_CZ`
-- `CONTL_Location`
-- `FILE_DATES`
-- `FILE_PROJECTID`
-- `FILE_COVERAGE`
-- `FILE_PCS`
-- `FILE_GCS`
-- `FILE_LINKED`
+| Metadata Element       | File Name          | General Description |
+|------------------------|--------------------|---------------------|
+| FILE_TITLE         | FILE_TITLE          | The title of the raster file or a suitable caption. |
+| FILE_NAME          | FILE_NAME           | The name of the raster file (without extension). |
+| FILE_PATH          | FILE_PATH           | The full path to the raster file. |
+| FILE_EXTENSION     | FILE_EXTENSION      | The file format extension, e.g., .tif, .tiff. |
+| FILE_SIZE          | FILE_SIZE           | The size of the file in MB. |
+| FILE_DESCRIPTION    | FILE_DESCRIPTION    | A description of the raster data. |
+| CONTL_X                | CONTL_X            | X coordinate of the first control point. |
+| CONTL_Y                | CONTL_Y            | Y coordinate of the first control point. |
+| CONTL_Z                | CONTL_Z            | Z coordinate if available; otherwise, an empty string. |
+| CONTL_CX               | CONTL_CX           | Placeholder for Covariance X (manual entry required). |
+| CONTL_CY               | CONTL_CY           | Placeholder for Covariance Y (manual entry required). |
+| CONTL_CZ               | CONTL_CZ           | Placeholder for Covariance Z (manual entry required). |
+| CONTL_LOCATION         | CONTL_LOCATION         | Textual description of location. |
+| FILE_DATES             | FILE_DATES         | Dates indicating when the dataset was created. |
+| FILE_PROJECTID         | FILE_PROJECTID     | Project or reference numbers used to identify the dataset. |
+| FILE_COVERAGE          | FILE_COVERAGE      | Placeholder for coverage details. |
+| FILE_PCS               | FILE_PCS           | Projected Coordinate System used. |
+| FILE_GCS               | FILE_GCS           | Geographic Coordinate System used. |
+| FILE_LINKED            | FILE_LINKED        | Contains the list of associated files. |
