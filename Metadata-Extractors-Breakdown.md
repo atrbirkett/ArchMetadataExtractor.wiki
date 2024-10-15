@@ -1,3 +1,81 @@
+# Explanation of Folder Tree Production in Scripts
+
+The scripts you provided create structured directory trees based on user input. Below is a detailed breakdown of how each script functions to produce these folder structures.
+
+## 1. Folder Structure Creator Script
+
+### Purpose
+To create a predefined folder structure for a project based on user input.
+
+### How It Works
+1. **User Input**:
+   - The script opens a Tkinter GUI window that prompts the user to enter the top-level folder name.
+
+2. **Directory Structure Definition**:
+   - The script defines a nested dictionary called `directory_structure`, which outlines the desired folder hierarchy. This includes subfolders for various project components like `3D_Modelling`, `DATA`, `DOCUMENTS_Records`, and more.
+
+3. **Folder Creation**:
+   - When the user selects a location and enters a folder name, the script:
+     - Creates the top-level folder in the specified location.
+     - Calls the `create_directory_structure` function, which recursively creates all the subfolders defined in the `directory_structure` dictionary.
+
+4. **Completion Message**:
+   - Once the folder structure is created, a message is displayed in the GUI to inform the user of the successful creation.
+
+### Example Folder Structure Created:
+- `TopLevelFolder`
+  - `3D_Modelling`
+    - `PROJECT`
+      - `PROJECT_LightingAnalysis`
+        - `LIGHTINGANALYSIS_ResultsData`
+        - `LIGHTINGANALYSIS_ResultsImages`
+        - `LIGHTINGANALYSIS_Scenes`
+      - `PROJECT_MaterialLibraries`
+      - `PROJECT_SceneAssets`
+      - `PROJECT_StructuralAnalysis`
+  - `DATA`
+    - `DATA_Database`
+    - `DATA_Geodata`
+    - `DATA_Survey`
+  - `DOCUMENTS_Records`
+  - `DOCUMENTS_Reports`
+  - `DRAWINGS_Objects`
+  - `PHOTOGRAPHY`
+
+## 2. Project Structure Creator Script
+
+### Purpose
+To create a project-specific folder structure based on user-defined names and years.
+
+### How It Works
+1. **User Input**:
+   - The script prompts the user to enter the project name, project year, survey name, and survey year via a Tkinter GUI.
+
+2. **Project Structure Definition**:
+   - It defines a nested dictionary called `project_structure`, which specifies the hierarchy for the project folders based on the input provided.
+
+3. **Folder Creation**:
+   - After the user selects a location:
+     - The script creates the main project folder, including the project name and year.
+     - It then creates subfolders for the survey, data, and other relevant components based on the predefined structure.
+
+4. **Completion Message**:
+   - A message is displayed to inform the user of the successful creation of the project folder structure.
+
+### Example Folder Structure Created:
+- `ProjectName_2024`
+  - `SurveyName_2024`
+    - `GEOPHYS_Data`
+      - `DATA_Preservation`
+      - `DATA_Rasters`
+      - `DATA_Working`
+    - `GEOPHYS_Documents`
+    - `GEOPHYS_Project`
+
+## Conclusion
+These scripts effectively facilitate the creation of structured folder trees for projects by leveraging user input through a graphical interface and defining a clear hierarchical structure for folder organisation.
+
+
 # Metadata Extractors Breakdown
 
 ## 1. Project Metadata Extractor
